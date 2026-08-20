@@ -1,0 +1,31 @@
+name: Wireless Test Automation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  wireless-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      - name: Run wireless tests
+        run: python -m pytest -v #python -m pytest test_wireless.py::test_bad_bler -v
+
+
+#I have hands-on experience with basic CI pipeline configuration 
+#using GitHub Actions. For example, I configured a workflow triggered 
+#by Git pushes and pull requests. 
+#The pipeline sets up the Python environment, installs test dependencies
+#such as pytest, and automatically executes the test suite.
