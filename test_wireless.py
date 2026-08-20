@@ -16,4 +16,4 @@ def test_bad_bler():
     throught = 150
     bler = 0.20
 
-    assert check_wireless_kpi(throught, bler) is True
+    assert check_wireless_kpi(throught, bler) is False
